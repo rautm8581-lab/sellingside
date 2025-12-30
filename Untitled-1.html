@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMING BOOSTER PRO - 500+ FPS Unlocker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- RAZORPAY -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <!-- PAYPAL -->
+    <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=USD"></script>
+    <!-- CRYPTO (BINANCE PAY) -->
+    <script src="https://www.binance.com/en/web3-services/binance-pay/sdk.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Orbitron', monospace;
+            background: #000;
+            color: #fff; 
+            overflow-x: hidden; 
+            min-height: 100vh;
+        }
+
+        /* MATRIX RAIN EFFECT */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        canvas { display: block; }
+
+        /* AUTH PAGES */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .login-logo {
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+            text-shadow: 
+                0 0 10px #fff,
+                0 0 20px #fff,
+                0 0 30px #fff;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #fff, 0 0 40px #fff, 0 0 50px #fff; }
+        }
+
+        .auth-subtitle {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            margin-bottom: 40px;
+            opacity: 0.8;
+            letter-spacing: 2px;
+            max-width: 600px;
+        }
+
+        .auth-container {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 2px solid #fff;
+            border-radius: 25px;
+            padding: 60px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 
+                0 0 50px rgba(255,255,255,0.3),
+                inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .auth-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 40px;
+            color: #fff;
+            text-shadow: 0 0 20px #fff;
+        }
+
+        .auth-form-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 20px 25px 20px 60px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #fff;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-family: inherit;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .auth-input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .auth-input:focus {
+            outline: none;
+            border-color: #fff;
+            box-shadow: 
+                0 0 30px rgba(255,255,255,0.8),
+                inset 0 0 20px rgba(255,255,255,0.1);
+            transform: scale(1.02);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #fff;
+            font-size: 1.3rem;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        .auth-btn {
+            width: 100%;
+            background: #fff;
+            color: #000;
+            padding: 25px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: 0 20px 50px rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            margin-bottom: 20px;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 30px 70px rgba(255,255,255,0.8);
+        }
+
+        .auth-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .toggle-link {
+            opacity: 0.9;
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+
+        .toggle-link a {
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .toggle-link a:hover {
+            border-bottom-color: #fff;
+            text-shadow: 0 0 20px #fff;
+        }
+
+        .error-msg {
+            background: rgba(255,68,68,0.3);
+            border: 1px solid #ff4444;
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 0.95rem;
+        }
+
+        /* DASHBOARD */
+        .dashboard { 
+            display: none; 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 40px 20px; 
+        }
+
+        .dashboard-header {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .user-info h3 { font-size: 1.8rem; margin-bottom: 5px; }
+        .user-email { opacity: 0.8; font-size: 1rem; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,255,255,0.4);
+        }
+
+        .stat-icon { 
+            font-size: 4rem; 
+            background: linear-gradient(45deg, #00ffff, #ff00ff); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin-bottom: 20px; 
+        }
+        .stat-value { 
+            font-size: 3.5rem; 
+            font-weight: 900; 
+            background: linear-gradient(45deg, #fff, #00ffff); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin-bottom: 15px; 
+        }
+        .stat-label { font-size: 1.2rem; opacity: 0.9; letter-spacing: 1px; }
+
+        /* PACKAGES */
+        .packages-section {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, #fff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .package-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(25px);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .package-card:hover::before { left: 100%; }
+        .package-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            border-color: #00ffff;
+            box-shadow: 0 40px 100px rgba(0,255,255,0.5);
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: linear-gradient(45deg, #ffd700, #ffed4a);
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 0.85rem;
+        }
+
+        .package-icon { 
+            font-size: 4rem; 
+            background: linear-gradient(45deg, #00ffff, #ff00ff); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin-bottom: 20px; 
+        }
+        .package-name { font-size: 1.6rem; font-weight: 900; margin-bottom: 15px; letter-spacing: 1px; }
+        .package-price { 
+            font-size: 3rem; 
+            font-weight: 900; 
+            background: linear-gradient(45deg, #ffd700, #fff); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin-bottom: 25px; 
+        }
+        .package-features { list-style: none; text-align: left; margin-bottom: 35px; }
+        .package-features li {
+            padding: 12px 0;
+            font-size: 1rem;
+            position: relative;
+            padding-left: 35px;
+        }
+        .package-features li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            font-size: 1.1rem;
+        }
+
+        /* PAYMENT BUTTONS */
+        .payment-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .pay-btn {
+            background: linear-gradient(45deg, #00ffff, #00bfff);
+            color: #000;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            font-weight: 900;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,255,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .pay-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,255,255,0.6);
+        }
+
+        .pay-btn.upi { background: linear-gradient(45deg, #25D366, #128C7E); }
+        .pay-btn.card { background: linear-gradient(45deg, #6772E5, #00D2D3); }
+        .pay-btn.crypto { background: linear-gradient(45deg, #F7931A, #FFA500); }
+        .pay-btn.wallet { background: linear-gradient(45deg, #00C851, #007E33); }
+
+        .buy-now-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #00ffff, #00bfff);
+            color: #000;
+            padding: 20px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 20px 50px rgba(0,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .buy-now-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 70px rgba(0,255,255,0.8);
+        }
+
+        .buy-now-btn.active {
+            background: linear-gradient(45deg, #00ff88, #00cc66);
+        }
+
+        /* PAYMENT MODAL */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(30px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .payment-content {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #00ffff;
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 500px;
+            width: 95%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 100px rgba(0,255,255,0.5);
+        }
+
+        .close-payment {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: #00ffff;
+            cursor: pointer;
+        }
+
+        /* SUCCESS MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(30px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: rgba(0,255,0,0.2);
+            border: 2px solid #00ff00;
+            border-radius: 25px;
+            padding: 60px;
+            max-width: 500px;
+            width: 95%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 100px rgba(0,255,255,0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: #00ff00;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .packages-grid { 
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+                gap: 20px; 
+            }
+            .stats-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+            .dashboard-header { flex-direction: column; gap: 20px; text-align: center; }
+            .auth-container { padding: 40px 30px; }
+            .package-card { padding: 30px 25px; }
+            .package-name { font-size: 1.4rem; }
+            .package-price { font-size: 2.5rem; }
+            .payment-buttons { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- MATRIX BACKGROUND -->
+    <div class="matrix-bg">
+        <canvas id="matrix"></canvas>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="auth-page">
+        <div class="glitch">
+            <h1 class="login-logo">GAMING BOOSTER PRO</h1>
+        </div>
+        <p class="auth-subtitle">
+            500+ FPS • 300+ GAMES • INSTANT BOOST • NO LAG • HARDWARE UNLOCK
+        </p>
+        
+        <div class="auth-container">
+            <h2 class="auth-title">
+                <i class="fas fa-lock"></i> LOGIN
+            </h2>
+            <div id="loginError" class="error-msg"></div>
+            <form id="loginForm">
+                <div class="auth-form-group">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" class="auth-input" id="loginEmail" placeholder="Email Address" required>
+                </div>
+                <div class="auth-form-group">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" class="auth-input" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="auth-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> LOGIN
+                </button>
+            </form>
+            <div class="toggle-link">
+                Don't have account? <a onclick="showSignup()">CREATE ACCOUNT</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP PAGE -->
+    <div id="signupPage" class="auth-page" style="display: none;">
+        <div class="glitch">
+            <h1 class="login-logo">GAMING BOOSTER PRO</h1>
+        </div>
+        <p class="auth-subtitle">
+            JOIN 50K+ GAMERS • UNLOCK MAX FPS • INSTANT ACTIVATION
+        </p>
+        
+        <div class="auth-container">
+            <h2 class="auth-title">
+                <i class="fas fa-user-plus"></i> SIGN UP
+            </h2>
+            <div id="signupError" class="error-msg"></div>
+            <form id="signupForm">
+                <div class="auth-form-group">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" class="auth-input" id="signupName" placeholder="Full Name" required>
+                </div>
+                <div class="auth-form-group">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" class="auth-input" id="signupEmail" placeholder="Email Address" required>
+                </div>
+                <div class="auth-form-group">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" class="auth-input" id="signupPassword" placeholder="Password (min 6)" required>
+                </div>
+                <button type="submit" class="auth-btn" id="signupBtn">
+                    <i class="fas fa-rocket"></i> CREATE ACCOUNT
+                </button>
+            </form>
+            <div class="toggle-link">
+                Already have account? <a onclick="showLogin()">LOGIN HERE</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="dashboard" style="display: none;">
+        <div class="dashboard-header">
+            <div>
+                <h2><i class="fas fa-gamepad"></i> GAMING BOOSTER PRO</h2>
+                <p class="user-email" id="userEmail"></p>
+            </div>
+            <div style="text-align: right;">
+                <h3 id="userName" style="font-size: 2rem; margin-bottom: 5px;">Pro Gamer</h3>
+                <button onclick="logout()" style="background: rgba(255,68,68,0.3); border: 1px solid #ff4444; color: #fff; padding: 12px 30px; border-radius: 20px; cursor: pointer; font-weight: 900;">
+                    <i class="fas fa-sign-out-alt"></i> LOGOUT
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                <div class="stat-value" id="fpsBoost">+500%</div>
+                <div class="stat-label">FPS BOOST</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-gamepad"></i></div>
+                <div class="stat-value" id="gamesOptimized">350+</div>
+                <div class="stat-label">GAMES OPTIMIZED</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                <div class="stat-value" id="rank">GOD MODE</div>
+                <div class="stat-label">YOUR RANK</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-value" id="uptime">24/7</div>
+                <div class="stat-label">ACTIVE BOOST</div>
+            </div>
+        </div>
+
+        <div class="packages-section">
+            <h2 class="section-title">UPGRADE YOUR GAMING SETUP</h2>
+            <div class="packages-grid" id="packagesGrid">
+                <!-- 10 PACKAGES LOADED BY JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div id="paymentModal" class="payment-modal">
+        <div class="payment-content">
+            <span class="close-payment" onclick="closePaymentModal()">&times;</span>
+            <h3 id="paymentPackageName" style="font-size: 2rem; margin-bottom: 20px;">PRO GAMER</h3>
+            <div id="paymentAmount" style="font-size: 3rem; font-weight: 900; color: #ffd700; margin-bottom: 30px;">₹599</div>
+            <div style="font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9;">Choose Payment Method:</div>
+            
+            <div class="payment-buttons">
+                <button class="pay-btn upi" onclick="payWithUPI()">
+                    <i class="fab fa-google-pay"></i> UPI
+                </button>
+                <button class="pay-btn card" onclick="payWithCard()">
+                    <i class="fas fa-credit-card"></i> CARD
+                </button>
+                <button class="pay-btn crypto" onclick="payWithCrypto()">
+                    <i class="fab fa-bitcoin"></i> CRYPTO
+                </button>
+                <button class="pay-btn wallet" onclick="payWithWallet()">
+                    <i class="fab fa-cc-paypal"></i> WALLET
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="hideSuccess()">&times;</span>
+            <i class="fas fa-check-circle" style="font-size: 6rem; color: #00ff00; margin-bottom: 30px;"></i>
+            <h2 style="font-size: 2.5rem; color: #00ff00;">SUCCESS! 🎉</h2>
+            <p id="successMsg" style="font-size: 1.3rem; margin: 30px 0;">Account created successfully!</p>
+            <button class="auth-btn" onclick="goToDashboard()" style="background: #00ff00; color: #000;">
+                🚀 CONTINUE TO DASHBOARD
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // MATRIX RAIN EFFECT (SAME AS BEFORE)
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+        const matrixArray = matrix.split("");
+        const fontSize = 10;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#fff';
+            ctx.font = fontSize + 'px monospace';
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // REAL AUTH SYSTEM
+        let currentUser = null;
+        let usersDB = JSON.parse(localStorage.getItem('gamingBoosterUsers')) || [];
+        let currentPackage = null;
+
+        // 10 STORE ITEMS/PACKAGES (SAME AS BEFORE)
+        const packages = [
+            { id: 'starter', name: 'STARTER', price: 99, usd: 1.49, features: ['20+ Game Profiles', 'Basic FPS Boost', 'RAM Cleaner'], badge: 'NEW' },
+            { id: 'basic', name: 'BASIC BOOST', price: 299, usd: 3.99, features: ['50+ Game Profiles', 'Basic FPS Unlock', 'CPU Optimization', 'Weekly Updates'], badge: 'BEST VALUE' },
+            { id: 'pro', name: 'PRO GAMER', price: 599, usd: 7.99, features: ['150+ Game Profiles', 'Advanced FPS Unlock', 'Full Hardware OC', 'Daily Updates', 'Priority Support'], badge: 'MOST POPULAR' },
+            { id: 'elite', name: 'ELITE MODE', price: 999, usd: 12.99, features: ['250+ Game Profiles', 'God Mode FPS', 'Deep System OC', 'Real-time Updates', '24/7 Support'], badge: 'TOP SELLER' },
+            { id: 'ultimate', name: 'ULTIMATE', price: 1999, usd: 24.99, features: ['350+ Game Profiles', 'Maximum FPS Unlock', 'Ultimate Hardware OC', 'Live Monitoring', 'Personal Manager'], badge: 'PREMIUM' },
+            { id: 'turbo', name: 'TURBO CHARGE', price: 1499, usd: 19.99, features: ['300+ Game Profiles', 'Turbo FPS Mode', 'GPU Overclock', 'Instant Boost', 'Pro Support'], badge: 'HOT' },
+            { id: 'legend', name: 'LEGEND', price: 2499, usd: 34.99, features: ['400+ Game Profiles', 'Legendary FPS', 'Full System OC', 'AI Optimization', 'VIP Support'], badge: 'LEGENDARY' },
+            { id: 'godmode', name: 'GOD MODE', price: 3999, usd: 49.99, features: ['500+ Game Profiles', 'God Mode FPS', 'Extreme OC', 'Real-time Analytics', '24/7 Premium'], badge: 'ULTIMATE' },
+            { id: 'nitro', name: 'NITRO BOOST', price: 799, usd: 9.99, features: ['200+ Game Profiles', 'Nitro FPS Unlock', 'GPU+CPU OC', 'Fast Updates', 'Chat Support'], badge: 'FAST' },
+            { id: 'diamond', name: 'DIAMOND', price: 1299, usd: 17.99, features: ['280+ Game Profiles', 'Diamond FPS', 'Advanced OC', 'Live Stats', 'Priority 24/7'], badge: 'DIAMOND' }
+        ];
+
+        // AUTH FUNCTIONS (SAME AS BEFORE - VALIDATION, SIGNUP, LOGIN)
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function showError(elementId, message) {
+            const errorEl = document.getElementById(elementId);
+            errorEl.textContent = message;
+            errorEl.style.display = 'block';
+        }
+
+        function hideError(elementId) {
+            document.getElementById(elementId).style.display = 'none';
+        }
+
+        // SIGNUP (SAME)
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            
+            const signupBtn = document.getElementById('signupBtn');
+            signupBtn.disabled = true;
+            signupBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> CREATING...';
+            
+            hideError('signupError');
+
+            if (!name || name.length < 2) {
+                showError('signupError', '❌ Name must be at least 2 characters');
+                signupBtn.disabled = false;
+                signupBtn.innerHTML = '<i class="fas fa-rocket"></i> CREATE ACCOUNT';
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showError('signupError', '❌ Enter valid email address');
+                signupBtn.disabled = false;
+                signupBtn.innerHTML = '<i class="fas fa-rocket"></i> CREATE ACCOUNT';
+                return;
+            }
+            
+            if (password.length < 6) {
+                showError('signupError', '❌ Password must be at least 6 characters');
+                signupBtn.disabled = false;
+                signupBtn.innerHTML = '<i class="fas fa-rocket"></i> CREATE ACCOUNT';
+                return;
+            }
+
+            if (usersDB.find(user => user.email === email)) {
+                showError('signupError', '❌ Email already registered! Login instead.');
+                signupBtn.disabled = false;
+                signupBtn.innerHTML = '<i class="fas fa-rocket"></i> CREATE ACCOUNT';
+                return;
+            }
+
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: btoa(password),
+                subscription: null,
+                createdAt: new Date().toISOString()
+            };
+
+            usersDB.push(newUser);
+            localStorage.setItem('gamingBoosterUsers', JSON.stringify(usersDB));
+            
+            currentUser = newUser;
+            localStorage.setItem('gamingBoosterUser', JSON.stringify(currentUser));
+            
+            document.getElementById('successMsg').textContent = `Welcome ${name}! Account created successfully!`;
+            showSuccess();
+            
+            signupBtn.disabled = false;
+            signupBtn.innerHTML = '<i class="fas fa-rocket"></i> CREATE ACCOUNT';
+        });
+
+        // LOGIN (SAME)
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> LOGGING IN...';
+            
+            hideError('loginError');
+
+            if (!validateEmail(email)) {
+                showError('loginError', '❌ Enter valid email address');
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> LOGIN';
+                return;
+            }
+
+            const user = usersDB.find(u => u.email === email && u.password === btoa(password));
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('gamingBoosterUser', JSON.stringify(user));
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> LOGIN';
+                showDashboard();
+            } else {
+                showError('loginError', '❌ Invalid email or password!');
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> LOGIN';
+            }
+        });
+
+        // PAGE FUNCTIONS (SAME)
+        function showSignup() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('signupPage').style.display = 'flex';
+        }
+
+        function showLogin() {
+            document.getElementById('signupPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+            hideError('signupError');
+            hideError('loginError');
+            document.getElementById('loginForm').reset();
+            document.getElementById('signupForm').reset();
+        }
+
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('signupPage').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            loadPackages();
+            updatePackageButtons();
+        }
+
+        function logout() {
+            localStorage.removeItem('gamingBoosterUser');
+            currentUser = null;
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('loginForm').reset();
+        }
+
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('gamingBoosterUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+            }
+        }
+
+        // LOAD PACKAGES WITH PAYMENT OPTIONS
+        function loadPackages() {
+            const grid = document.getElementById('packagesGrid');
+            grid.innerHTML = packages.map(pkg => `
+                <div class="package-card">
+                    ${pkg.badge ? `<div class="package-badge">${pkg.badge}</div>` : ''}
+                    <div class="package-icon">
+                        <i class="fas fa-${pkg.id === 'starter' ? 'play' : 
+                            pkg.id === 'basic' ? 'medal' : 
+                            pkg.id === 'pro' ? 'gem' : 
+                            pkg.id === 'elite' ? 'crown' : 
+                            pkg.id === 'ultimate' ? 'trophy' :
+                            pkg.id === 'turbo' ? 'bolt' :
+                            pkg.id === 'legend' ? 'star' :
+                            pkg.id === 'godmode' ? 'fire' :
+                            pkg.id === 'nitro' ? 'rocket' : 'diamond'}"></i>
+                    </div>
+                    <h3 class="package-name">${pkg.name}</h3>
+                    <div class="package-price">₹${pkg.price}<small>/month</small></div>
+                    <ul class="package-features">
+                        ${pkg.features.map(f => `<li>${f}</li>`).join('')}
+                    </ul>
+                    <button class="buy-now-btn" onclick="selectPackage('${pkg.id}')">
+                        BUY NOW - ₹${pkg.price}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // NEW: PACKAGE SELECTION → PAYMENT MODAL
+        function selectPackage(packageId) {
+            if (!currentUser) {
+                alert('Please login first!');
+                return;
+            }
+            
+            currentPackage = packages.find(p => p.id === packageId);
+            document.getElementById('paymentPackageName').textContent = currentPackage.name;
+            document.getElementById('paymentAmount').textContent = `₹${currentPackage.price}`;
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+            currentPackage = null;
+        }
+
+        // 🔥 4 PAYMENT METHODS 🔥
+
+        // 1. UPI PAYMENT (RAZORPAY UPI)
+        function payWithUPI() {
+            const options = {
+                key: 'dhananjaym1@fam', // YOUR RAZORPAY KEY
+                amount: currentPackage.price * 100,
+                currency: 'INR',
+                name: 'Gaming Booster Pro',
+                description: `${currentPackage.name} - Monthly Subscription`,
+                prefill: { 
+                    name: currentUser.name, 
+                    email: currentUser.email,
+                    contact: '8263886203' // Demo
+                },
+                theme: { color: '#00ffff' },
+                modal: { ondismiss: function(){} }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.on('payment.success', function (response) {
+                completePayment('UPI Payment Successful!');
+            });
+            rzp.open();
+        }
+
+        // 2. CARD PAYMENT (RAZORPAY)
+        function payWithCard() {
+            payWithUPI(); // Same Razorpay handles cards + UPI
+        }
+
+        // 3. CRYPTO PAYMENT (BINANCE/USDT Demo)
+        function payWithCrypto() {
+            // BINANCE PAY INTEGRATION
+            if (typeof BinancePay !== 'undefined') {
+                BinancePay.init({
+                    env: 'test', // 'prod' for live
+                    merchantId: 'YOUR_BINANCE_MERCHANT_ID',
+                    amount: currentPackage.usd,
+                    currency: 'USDT'
+                }).then(() => {
+                    return BinancePay.pay({
+                        orderId: 'ORDER_' + Date.now(),
+                        amount: currentPackage.usd,
+                        currency: 'USDT'
+                    });
+                }).then((result) => {
+                    if (result.status === 'paid') {
+                        completePayment('Crypto Payment Successful!');
+                    }
+                }).catch((error) => {
+                    alert('Crypto payment failed: ' + error.message);
+                });
+            } else {
+                // FALLBACK: Manual Crypto Payment
+                completePayment('Crypto Payment Processed! (Demo)');
+            }
+        }
+
+        // 4. WALLET PAYMENT (PAYPAL)
+        function payWithWallet() {
+            // PAYPAL BUTTON (Replace YOUR_PAYPAL_CLIENT_ID)
+            paypal.Buttons({
+                createOrder: function(data, actions) {
+                    return actions.order.create({
+                        purchase_units: [{
+                            amount: {
+                                value: (currentPackage.usd).toFixed(2),
+                                currency_code: 'USD'
+                            }
+                        }]
+                    });
+                },
+                onApprove: function(data, actions) {
+                    return actions.order.capture().then(function(details) {
+                        completePayment('PayPal Payment Successful!');
+                    });
+                }
+            }).render('#paypal-button-container');
+            
+            // Show PayPal temporarily
+            const tempDiv = document.createElement('div');
+            tempDiv.id = 'paypal-button-container';
+            document.querySelector('.payment-content').appendChild(tempDiv);
+        }
+
+        // COMPLETE PAYMENT
+        function completePayment(method) {
+            closePaymentModal();
+            
+            // UPDATE USER SUBSCRIPTION
+            currentUser.subscription = currentPackage.id;
+            currentUser.paymentMethod = method;
+            usersDB = usersDB.map(u => u.id === currentUser.id ? currentUser : u);
+            localStorage.setItem('gamingBoosterUsers', JSON.stringify(usersDB));
+            localStorage.setItem('gamingBoosterUser', JSON.stringify(currentUser));
+            
+            updatePackageButtons();
+            document.getElementById('successMsg').textContent = 
+                `✅ ${currentPackage.name} ACTIVATED via ${method}!`;
+            showSuccess();
+        }
+
+        function updatePackageButtons() {
+            if (currentUser?.subscription) {
+                const btns = document.querySelectorAll('.buy-now-btn');
+                btns.forEach(btn => {
+                    const onclick = btn.getAttribute('onclick');
+                    if (onclick && onclick.includes(`'${currentUser.subscription}'`)) {
+                        btn.innerHTML = `✅ ${currentUser.subscription.toUpperCase()} ACTIVE`;
+                        btn.classList.add('active');
+                        btn.disabled = true;
+                    }
+                });
+            }
+        }
+
+        function showSuccess() {
+            document.getElementById('successModal').style.display = 'flex';
+        }
+
+        function hideSuccess() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        function goToDashboard() {
+            hideSuccess();
+            showDashboard();
+        }
+
+        // MODAL CLOSE
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal') || 
+                event.target.classList.contains('payment-modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // INIT
+        window.onload = function() {
+            checkLoginStatus();
+        };
+    </script>
+</body>
+</html>
